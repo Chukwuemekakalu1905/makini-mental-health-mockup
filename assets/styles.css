@@ -952,3 +952,11 @@ textarea:focus {
     display: none;
   }
 }
+
+/* Inner Oasis rebuild additions */
+.hero-consult { font-weight: 600; margin-top: 0.75rem; }
+.hero-consult a { color: inherit; text-decoration: underline; }
+.insure-text { font-family: var(--font); font-weight: 700; font-size: 1.35rem; color: var(--teal-dark); display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
+.qr-block { margin: 1.25rem 0 0; }
+.qr-block img { width: 140px; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.qr-block figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
