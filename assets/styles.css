@@ -967,3 +967,4 @@ textarea:focus {
 .gallery-item img { width: 100%; height: 190px; object-fit: cover; display: block; }
 .gallery-item figcaption { padding: 0.7rem 0.9rem; font-size: 0.9rem; color: var(--text-dark); font-weight: 600; }
 .insure-text { color: var(--text-dark); letter-spacing: 0.01em; line-height: 1.25; }
+.qr-block img { background: #ffffff; padding: 10px; width: 150px; box-sizing: content-box; }
