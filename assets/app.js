@@ -3,7 +3,6 @@
 
   var navToggle = document.getElementById("nav-toggle");
   var siteNav = document.getElementById("site-nav");
-  var form = document.getElementById("contact-form");
   var formWrap = document.getElementById("form-wrap");
   var formSuccess = document.getElementById("form-success");
   var slides = document.querySelectorAll(".hero-slide");
@@ -73,13 +72,12 @@
     });
   }
 
-  if (form && formWrap && formSuccess) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      form.reset();
+  if (formWrap && formSuccess) {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("sent") === "1") {
       formWrap.hidden = true;
       formSuccess.hidden = false;
       formSuccess.focus();
-    });
+    }
   }
 })();
