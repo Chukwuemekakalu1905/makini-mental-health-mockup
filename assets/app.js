@@ -14,7 +14,7 @@
     if (!navToggle || !siteNav) return;
     siteNav.classList.toggle("is-open", open);
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    navToggle.setAttribute("aria-label", open ? (navToggle.getAttribute("data-label-close") || "Close menu") : (navToggle.getAttribute("data-label-open") || "Open menu"));
     document.body.classList.toggle("nav-open", open);
   }
 
@@ -71,6 +71,38 @@
         startSlider();
       });
     });
+  }
+
+  // Referral type tabs (progressive enhancement: both forms stack if JS is off)
+  var refTabs = document.querySelector("[data-ref-tabs]");
+  if (refTabs) {
+    var tabs = Array.prototype.slice.call(refTabs.querySelectorAll("[role=tab]"));
+    var panels = Array.prototype.slice.call(document.querySelectorAll("[data-ref-panel]"));
+    var selectRef = function (index, focus) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.setAttribute("tabindex", on ? "0" : "-1");
+        if (panels[i]) panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+    refTabs.hidden = false;
+    document.documentElement.classList.add("js-ref");
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { selectRef(i, false); });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % tabs.length;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = tabs.length - 1;
+        if (next !== null) { event.preventDefault(); selectRef(next, true); }
+      });
+    });
+    var hash = window.location.hash;
+    selectRef(hash === "#panel-family" || hash === "#family" ? 1 : 0, false);
   }
 
   if (formWrap && formSuccess) {
