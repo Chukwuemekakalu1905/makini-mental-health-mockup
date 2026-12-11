@@ -996,3 +996,29 @@ html { scroll-behavior: smooth; }
 .person:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(31,42,44,0.13); }
 .feature-card, .program-card { transition: transform .18s ease, box-shadow .18s ease; }
 .feature-card:hover, .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(31,42,44,0.12); }
+
+/* === Bridge fixes on top of ccd0b40 === */
+html { scroll-padding-top: calc(var(--header-h) + 1rem); }
+.form-honey { display: none; }
+
+/* Keep the overlapping About photo inside the page on tablet/small-laptop widths */
+@media (min-width: 800px) {
+  .photo-accent {
+    right: 0;
+    bottom: -6%;
+  }
+}
+
+@media (min-width: 1240px) {
+  .photo-accent {
+    right: -6%;
+    bottom: -8%;
+  }
+}
+
+/* Team cards: stack full width until two side-by-side cards have room */
+@media (min-width: 800px) and (max-width: 1099px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,6 +14,7 @@
     if (!navToggle || !siteNav) return;
     siteNav.classList.toggle("is-open", open);
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.classList.toggle("nav-open", open);
   }
 
