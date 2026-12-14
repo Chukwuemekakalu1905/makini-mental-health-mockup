@@ -471,35 +471,39 @@ p {
   }
 }
 
+/* Couple sits beside the intro copy. The family photo is a wide banner,
+   so it spans the section under that row instead of covering the portrait. */
 .photo-stack {
-  position: relative;
+  display: contents;
 }
 
 .photo-stack img {
   width: 100%;
+  height: auto;
+  min-width: 0;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   object-fit: cover;
 }
 
 .photo-main {
-  aspect-ratio: 4 / 5;
-  max-height: 540px;
+  aspect-ratio: 696 / 926;
+  object-position: center 28%;
 }
 
 .photo-accent {
-  display: none;
+  grid-column: 1 / -1;
+  aspect-ratio: 1920 / 600;
+  object-position: center center;
 }
 
-@media (min-width: 800px) {
+/* The banner is 3.2:1, so on a narrow screen the full frame is only a
+   thin strip. A 2:1 window keeps every face, including the child, and
+   drops the empty margins at the sides. */
+@media (max-width: 799px) {
   .photo-accent {
-    display: block;
-    position: absolute;
-    width: 48%;
-    aspect-ratio: 4 / 3;
-    right: -8%;
-    bottom: -10%;
-    border: 6px solid var(--white);
+    aspect-ratio: 2 / 1;
+    object-position: 47% center;
   }
 }
 
@@ -1000,21 +1004,6 @@ html { scroll-behavior: smooth; }
 /* === Bridge fixes on top of ccd0b40 === */
 html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .form-honey { display: none; }
-
-/* Keep the overlapping About photo inside the page on tablet/small-laptop widths */
-@media (min-width: 800px) {
-  .photo-accent {
-    right: 0;
-    bottom: -6%;
-  }
-}
-
-@media (min-width: 1240px) {
-  .photo-accent {
-    right: -6%;
-    bottom: -8%;
-  }
-}
 
 /* Team cards: stack full width until two side-by-side cards have room */
 @media (min-width: 800px) and (max-width: 1099px) {
