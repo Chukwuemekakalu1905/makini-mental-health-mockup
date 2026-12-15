@@ -1126,3 +1126,43 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .site-footer a:hover { color: var(--white); }
 .footer-nav { border-top-color: rgba(201, 162, 39, 0.45); }
 
+
+/* === Blush pink, emerald green and a little gold (client request, Dec 15 2026). Burgundy base unchanged. === */
+:root {
+  --blush: #F4C2C2;
+  --blush-soft: #F7D6D6;
+  --blush-pale: #FBEAEA;
+}
+/* Blush: gentle, visible backgrounds */
+.section-alt { background: var(--blush-soft); }
+.section-alt .process-crisis { color: #5a4a4d; }
+.crisis-bar { background: var(--blush-pale); border-bottom-color: var(--blush); }
+.apply-band { background: var(--blush-pale); border-color: var(--blush); }
+.service-item { background: var(--blush-pale); border-color: var(--blush); }
+.chips, .insure-item { border-color: var(--blush); }
+.insure-item { background: var(--blush-pale); }
+.hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(71, 9, 33, 0.82) 0%, rgba(71, 9, 33, 0.55) 48%, rgba(71, 9, 33, 0.28) 100%),
+    linear-gradient(0deg, rgba(244, 194, 194, 0.16), rgba(244, 194, 194, 0.16));
+}
+/* Emerald stays a main accent; card and step edges move from gold to emerald */
+.card, .feature-card, .person { border-top: 3px solid var(--emerald); }
+.step-num { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--blush); }
+.goals li::before { box-shadow: 0 0 0 2px rgba(244, 194, 194, 0.9); }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--emerald); }
+.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--emerald); }
+.page-hero .eyebrow { color: var(--blush); }
+/* Consultation / CTA buttons: emerald with white text */
+.btn-gold { background: var(--emerald); color: var(--white); }
+.btn-gold:hover { background: var(--emerald-deep); color: var(--white); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
+.btn-call { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
+.btn-call:hover { background: var(--emerald-deep); border-color: var(--emerald-deep); color: var(--white); filter: none; box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
+.btn-primary:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
+/* Footer: blush links on burgundy, emerald top rule */
+.site-footer { border-top: 3px solid var(--emerald); }
+.site-footer a { color: var(--blush); }
+.site-footer a:hover { color: var(--white); }
+.footer-nav { border-top-color: rgba(244, 194, 194, 0.4); }
+/* Little gold: only the thin line under the header and the heading divider (kept from the previous block) */
+
