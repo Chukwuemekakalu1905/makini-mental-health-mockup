@@ -1081,3 +1081,48 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 /* Gold call-to-action button (was unstyled on the CTA band) */
 .btn-gold { background: var(--orange); color: var(--text-dark); }
 .btn-gold:hover { background: #f09440; color: var(--text-dark); }
+
+/* === Emerald green and gold accents (client request, Dec 2026). Base palette unchanged. === */
+:root {
+  --emerald: #0B6E4F;
+  --emerald-deep: #08543C;
+  --gold: #C9A227;
+}
+/* Gold hairline under the header, emerald nav hover */
+.site-header { border-bottom: 2px solid var(--gold); }
+.site-nav a:hover { color: var(--emerald); }
+.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--gold); }
+.lang-switch a:hover { color: var(--emerald); }
+/* Section dividers: short emerald-and-gold rule under section headings */
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  margin-top: 0.7rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--emerald) 0 60%, var(--gold) 60% 100%);
+}
+.eyebrow { color: var(--emerald); }
+.hero .eyebrow, .hero h1 em { color: var(--teal); }
+.page-hero .eyebrow { color: var(--gold); }
+/* Cards: gold top edge, emerald left edge on programs */
+.card, .feature-card, .person { border-top: 3px solid var(--gold); }
+.program-card { border-left-color: var(--emerald); }
+.role-card { border-top-color: var(--emerald); }
+.goals li::before { background: var(--emerald); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.35); }
+.step-num { background: var(--emerald); box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--gold); }
+.step-label, .person-role, .contact-details dt { color: var(--emerald); }
+.ref-tab:hover { border-color: var(--emerald); }
+.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--gold); }
+/* Buttons: emerald hover on the burgundy primary, gold ring on hover */
+.btn-primary:hover { background: var(--emerald); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
+.btn-call:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
+.btn-gold { background: var(--gold); color: var(--text-dark); }
+.btn-gold:hover { background: #d9b23a; color: var(--text-dark); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--emerald); }
+/* Footer: gold rule on top, gold links on burgundy */
+.site-footer { border-top: 4px solid var(--gold); }
+.site-footer a { color: var(--gold); }
+.site-footer a:hover { color: var(--white); }
+.footer-nav { border-top-color: rgba(201, 162, 39, 0.45); }
+
