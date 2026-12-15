@@ -1,21 +1,32 @@
 @import url("fonts.css");
 
 :root {
-  --teal: #63d0cd;
-  --teal-deep: #5c9a9f;
-  --teal-dark: #3e7a7e;
-  --orange: #e48226;
-  --burgundy: #470921;
-  --burgundy-soft: #5c1630;
-  --purple: #470f5d;
-  --text: #4d4d4d;
-  --text-dark: #2b181c;
-  --muted: #6b6b6b;
-  --bg: #fafdfe;
-  --bg-soft: #f3f8f8;
+  /* Palette (rework): deep emerald + dusty blush + warm ivory, a glint of gold. */
+  --emerald: #0F4C3A;
+  --emerald-soft: #1D6650;
+  --emerald-deep: #0B3A2C;
+  --blush: #F3E3DF;
+  --blush-deep: #EFD9D4;
+  --blush-pale: #F8EEEB;
+  --ivory: #FBF8F4;
+  --gold: #B8975A;
+  --ink: #1F2A27;
+  /* legacy names, remapped so every existing rule inherits the new palette */
+  --teal: #EFD9D4;
+  --teal-deep: #1D6650;
+  --teal-dark: #0F4C3A;
+  --orange: #0F4C3A;
+  --burgundy: #0F4C3A;
+  --burgundy-soft: #1D6650;
+  --purple: #0F4C3A;
+  --text: #2C3835;
+  --text-dark: #1F2A27;
+  --muted: #55625E;
+  --bg: #FBF8F4;
+  --bg-soft: #F3E3DF;
   --white: #ffffff;
-  --line: #e3e3e3;
-  --shadow: 0 10px 30px rgba(71, 9, 33, 0.08);
+  --line: #E6DCD5;
+  --shadow: 0 10px 30px rgba(15, 76, 58, 0.08);
   --radius: 16px;
   --header-h: 4.5rem;
   --max: 1120px;
@@ -1082,87 +1093,70 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .btn-gold { background: var(--orange); color: var(--text-dark); }
 .btn-gold:hover { background: #f09440; color: var(--text-dark); }
 
-/* === Emerald green and gold accents (client request, Dec 2026). Base palette unchanged. === */
-:root {
-  --emerald: #0B6E4F;
-  --emerald-deep: #08543C;
-  --gold: #C9A227;
-}
-/* Gold hairline under the header, emerald nav hover */
-.site-header { border-bottom: 2px solid var(--gold); }
-.site-nav a:hover { color: var(--emerald); }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--gold); }
-.lang-switch a:hover { color: var(--emerald); }
-/* Section dividers: short emerald-and-gold rule under section headings */
-.section-head h2::after {
-  content: "";
-  display: block;
-  width: 4.5rem;
-  height: 3px;
-  margin-top: 0.7rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--emerald) 0 60%, var(--gold) 60% 100%);
-}
+/* === Palette rework: emerald primary, blush and ivory grounds, gold hairlines only === */
+body { background: var(--ivory); color: var(--text); }
+:focus-visible { outline: 3px solid var(--emerald); outline-offset: 3px; }
+.hero :focus-visible, .site-footer :focus-visible, .page-hero :focus-visible, .cta-band :focus-visible { outline-color: var(--blush-deep); }
+::selection { background: var(--blush-deep); color: var(--ink); }
+a { color: var(--emerald); }
+a:hover { color: var(--emerald-soft); }
+/* light surfaces */
+.crisis-bar { background: var(--blush-pale); border-bottom: 1px solid var(--blush-deep); color: var(--ink); }
+.crisis-bar a { color: var(--emerald); }
+.site-header { background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--gold); }
+.site-nav a:hover, .lang-switch a:hover { color: var(--emerald-soft); }
+.site-nav a[aria-current="page"] { color: var(--emerald); box-shadow: inset 0 -2px 0 var(--emerald); }
+.lang-switch span[aria-current] { color: var(--emerald); border-bottom-color: var(--emerald); }
+.lang-switch { border-left-color: var(--blush-deep); }
+.nav-toggle { border-color: var(--blush-deep); }
+.section-alt { background: var(--blush); }
+.section-alt .process-crisis { color: #4A5753; }
 .eyebrow { color: var(--emerald); }
-.hero .eyebrow, .hero h1 em { color: var(--teal); }
-.page-hero .eyebrow { color: var(--gold); }
-/* Cards: gold top edge, emerald left edge on programs */
-.card, .feature-card, .person { border-top: 3px solid var(--gold); }
-.program-card { border-left-color: var(--emerald); }
-.role-card { border-top-color: var(--emerald); }
-.goals li::before { background: var(--emerald); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.35); }
-.step-num { background: var(--emerald); box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--gold); }
+/* one small gold divider under section headings */
+.section-head h2::after { content: ""; display: block; width: 3rem; height: 2px; margin-top: 0.8rem; background: var(--gold); border-radius: 0; }
+/* cards: white, warm hairline border, soft shadow, no coloured edges */
+.card, .feature-card, .person, .step, .gallery-item { background: var(--white); border: 1px solid var(--blush-deep); box-shadow: var(--shadow); }
+.service-item, .insure-item { background: var(--white); border: 1px solid var(--blush-deep); }
+.program-card { background: var(--white); border-left: 3px solid var(--emerald); box-shadow: 0 4px 16px rgba(15, 76, 58, 0.05); }
+.role-card { border: 1px solid var(--blush-deep); border-top: 3px solid var(--emerald); }
+.apply-band { background: var(--blush); border: 1px solid var(--blush-deep); }
+.crisis-note { background: var(--blush-pale); border-left-color: var(--emerald); }
+.goals li::before { background: var(--emerald); box-shadow: none; }
+.step-num { background: var(--emerald); color: var(--white); box-shadow: none; }
 .step-label, .person-role, .contact-details dt { color: var(--emerald); }
+.ref-tab { border-color: var(--blush-deep); }
 .ref-tab:hover { border-color: var(--emerald); }
-.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--gold); }
-/* Buttons: emerald hover on the burgundy primary, gold ring on hover */
-.btn-primary:hover { background: var(--emerald); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
-.btn-call:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
-.btn-gold { background: var(--gold); color: var(--text-dark); }
-.btn-gold:hover { background: #d9b23a; color: var(--text-dark); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--emerald); }
-/* Footer: gold rule on top, gold links on burgundy */
-.site-footer { border-top: 4px solid var(--gold); }
-.site-footer a { color: var(--gold); }
-.site-footer a:hover { color: var(--white); }
-.footer-nav { border-top-color: rgba(201, 162, 39, 0.45); }
-
-
-/* === Blush pink, emerald green and a little gold (client request, Dec 15 2026). Burgundy base unchanged. === */
-:root {
-  --blush: #F4C2C2;
-  --blush-soft: #F7D6D6;
-  --blush-pale: #FBEAEA;
-}
-/* Blush: gentle, visible backgrounds */
-.section-alt { background: var(--blush-soft); }
-.section-alt .process-crisis { color: #5a4a4d; }
-.crisis-bar { background: var(--blush-pale); border-bottom-color: var(--blush); }
-.apply-band { background: var(--blush-pale); border-color: var(--blush); }
-.service-item { background: var(--blush-pale); border-color: var(--blush); }
-.chips, .insure-item { border-color: var(--blush); }
-.insure-item { background: var(--blush-pale); }
-.hero-overlay {
-  background:
-    linear-gradient(90deg, rgba(71, 9, 33, 0.82) 0%, rgba(71, 9, 33, 0.55) 48%, rgba(71, 9, 33, 0.28) 100%),
-    linear-gradient(0deg, rgba(244, 194, 194, 0.16), rgba(244, 194, 194, 0.16));
-}
-/* Emerald stays a main accent; card and step edges move from gold to emerald */
-.card, .feature-card, .person { border-top: 3px solid var(--emerald); }
-.step-num { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--blush); }
-.goals li::before { box-shadow: 0 0 0 2px rgba(244, 194, 194, 0.9); }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--emerald); }
-.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--emerald); }
-.page-hero .eyebrow { color: var(--blush); }
-/* Consultation / CTA buttons: emerald with white text */
-.btn-gold { background: var(--emerald); color: var(--white); }
-.btn-gold:hover { background: var(--emerald-deep); color: var(--white); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-.btn-call { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
-.btn-call:hover { background: var(--emerald-deep); border-color: var(--emerald-deep); color: var(--white); filter: none; box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-.btn-primary:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-/* Footer: blush links on burgundy, emerald top rule */
-.site-footer { border-top: 3px solid var(--emerald); }
-.site-footer a { color: var(--blush); }
-.site-footer a:hover { color: var(--white); }
-.footer-nav { border-top-color: rgba(244, 194, 194, 0.4); }
-/* Little gold: only the thin line under the header and the heading divider (kept from the previous block) */
-
+.ref-tab.is-active, .ref-tab[aria-selected="true"] { border-color: var(--emerald); box-shadow: var(--shadow); }
+.ref-panel + .ref-panel { border-top-color: var(--blush-deep); }
+.form-note { background: var(--blush-pale); border: 1px solid var(--blush-deep); color: var(--ink); }
+.form-success { background: var(--blush-pale); border: 1px solid var(--emerald); color: var(--ink); }
+input, select, textarea { border: 1px solid #CDBFB6; background: var(--white); }
+input:focus, select:focus, textarea:focus { border-color: var(--emerald); }
+.insure-text { color: var(--emerald); }
+/* buttons: emerald on light, blush on dark; text always high-contrast */
+.btn { box-shadow: 0 4px 14px rgba(15, 76, 58, 0.16); }
+.btn:hover { box-shadow: 0 8px 20px rgba(15, 76, 58, 0.2); }
+.btn-primary, .btn-gold, .btn-call { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
+.btn-primary:hover, .btn-gold:hover, .btn-call:hover { background: var(--emerald-soft); border-color: var(--emerald-soft); color: var(--white); filter: none; }
+.btn-secondary, .btn-outline { background: transparent; color: var(--white); border-color: var(--white); box-shadow: none; }
+.btn-secondary:hover, .btn-outline:hover { background: var(--white); color: var(--emerald); }
+/* dark surfaces */
+.hero { background: var(--emerald); }
+.hero-overlay { background: linear-gradient(90deg, rgba(15, 76, 58, 0.88) 0%, rgba(15, 76, 58, 0.62) 48%, rgba(15, 76, 58, 0.3) 100%); }
+.hero .eyebrow, .hero h1 em, .page-hero .eyebrow { color: var(--blush-deep); }
+.hero h1, .page-hero h1, .cta-band h2 { color: var(--white); }
+.hero p { color: var(--ivory); }
+.hero-dot.is-active { background: var(--blush-deep); }
+.hero .btn-primary, .cta-band .btn-gold, .page-hero .btn-primary { background: var(--blush-deep); border-color: var(--blush-deep); color: var(--emerald); }
+.hero .btn-primary:hover, .cta-band .btn-gold:hover, .page-hero .btn-primary:hover { background: var(--white); border-color: var(--white); color: var(--emerald); }
+.page-hero { background: var(--emerald); color: var(--white); }
+.page-hero p, .cta-band p { color: rgba(251, 248, 244, 0.9); }
+.cta-band { background: var(--emerald); color: var(--white); }
+.site-footer { background: var(--emerald-deep); color: var(--ivory); border-top: 1px solid var(--gold); }
+.site-footer a, .footer-nav a { color: var(--blush-deep); }
+.site-footer a:hover, .footer-nav a:hover { color: var(--white); }
+.footer-nav, .footer-legal { border-top-color: rgba(239, 217, 212, 0.25); }
+.footer-legal { color: rgba(251, 248, 244, 0.82); }
+.skip-link { background: var(--emerald); }
+.section { padding: 5rem 0; }
+@media (max-width: 700px) { .section { padding: 3.5rem 0; } }
