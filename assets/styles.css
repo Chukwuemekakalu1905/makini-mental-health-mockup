@@ -1082,87 +1082,19 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .btn-gold { background: var(--orange); color: var(--text-dark); }
 .btn-gold:hover { background: #f09440; color: var(--text-dark); }
 
-/* === Emerald green and gold accents (client request, Dec 2026). Base palette unchanged. === */
+/* === Accents on the original palette (Dec 15 2026): blush supplementary, emerald small accent, gold hairlines only === */
 :root {
-  --emerald: #0B6E4F;
-  --emerald-deep: #08543C;
-  --gold: #C9A227;
+  --blush: #F3DCD8;
+  --emerald-accent: #0F5C45;
+  --gold-hairline: #B8975A;
 }
-/* Gold hairline under the header, emerald nav hover */
-.site-header { border-bottom: 2px solid var(--gold); }
-.site-nav a:hover { color: var(--emerald); }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--gold); }
-.lang-switch a:hover { color: var(--emerald); }
-/* Section dividers: short emerald-and-gold rule under section headings */
-.section-head h2::after {
-  content: "";
-  display: block;
-  width: 4.5rem;
-  height: 3px;
-  margin-top: 0.7rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--emerald) 0 60%, var(--gold) 60% 100%);
-}
-.eyebrow { color: var(--emerald); }
-.hero .eyebrow, .hero h1 em { color: var(--teal); }
-.page-hero .eyebrow { color: var(--gold); }
-/* Cards: gold top edge, emerald left edge on programs */
-.card, .feature-card, .person { border-top: 3px solid var(--gold); }
-.program-card { border-left-color: var(--emerald); }
-.role-card { border-top-color: var(--emerald); }
-.goals li::before { background: var(--emerald); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.35); }
-.step-num { background: var(--emerald); box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--gold); }
-.step-label, .person-role, .contact-details dt { color: var(--emerald); }
-.ref-tab:hover { border-color: var(--emerald); }
-.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--gold); }
-/* Buttons: emerald hover on the burgundy primary, gold ring on hover */
-.btn-primary:hover { background: var(--emerald); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
-.btn-call:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--gold); }
-.btn-gold { background: var(--gold); color: var(--text-dark); }
-.btn-gold:hover { background: #d9b23a; color: var(--text-dark); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18), 0 0 0 2px var(--emerald); }
-/* Footer: gold rule on top, gold links on burgundy */
-.site-footer { border-top: 4px solid var(--gold); }
-.site-footer a { color: var(--gold); }
-.site-footer a:hover { color: var(--white); }
-.footer-nav { border-top-color: rgba(201, 162, 39, 0.45); }
-
-
-/* === Blush pink, emerald green and a little gold (client request, Dec 15 2026). Burgundy base unchanged. === */
-:root {
-  --blush: #F4C2C2;
-  --blush-soft: #F7D6D6;
-  --blush-pale: #FBEAEA;
-}
-/* Blush: gentle, visible backgrounds */
-.section-alt { background: var(--blush-soft); }
-.section-alt .process-crisis { color: #5a4a4d; }
-.crisis-bar { background: var(--blush-pale); border-bottom-color: var(--blush); }
-.apply-band { background: var(--blush-pale); border-color: var(--blush); }
-.service-item { background: var(--blush-pale); border-color: var(--blush); }
-.chips, .insure-item { border-color: var(--blush); }
-.insure-item { background: var(--blush-pale); }
-.hero-overlay {
-  background:
-    linear-gradient(90deg, rgba(71, 9, 33, 0.82) 0%, rgba(71, 9, 33, 0.55) 48%, rgba(71, 9, 33, 0.28) 100%),
-    linear-gradient(0deg, rgba(244, 194, 194, 0.16), rgba(244, 194, 194, 0.16));
-}
-/* Emerald stays a main accent; card and step edges move from gold to emerald */
-.card, .feature-card, .person { border-top: 3px solid var(--emerald); }
-.step-num { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--blush); }
-.goals li::before { box-shadow: 0 0 0 2px rgba(244, 194, 194, 0.9); }
-.site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--emerald); }
-.ref-tab.is-active, .ref-tab[aria-selected="true"] { box-shadow: var(--shadow), inset 0 -3px 0 var(--emerald); }
-.page-hero .eyebrow { color: var(--blush); }
-/* Consultation / CTA buttons: emerald with white text */
-.btn-gold { background: var(--emerald); color: var(--white); }
-.btn-gold:hover { background: var(--emerald-deep); color: var(--white); box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-.btn-call { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
-.btn-call:hover { background: var(--emerald-deep); border-color: var(--emerald-deep); color: var(--white); filter: none; box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-.btn-primary:hover { box-shadow: 0 8px 20px rgba(31, 42, 44, 0.18); }
-/* Footer: blush links on burgundy, emerald top rule */
-.site-footer { border-top: 3px solid var(--emerald); }
-.site-footer a { color: var(--blush); }
-.site-footer a:hover { color: var(--white); }
-.footer-nav { border-top-color: rgba(244, 194, 194, 0.4); }
-/* Little gold: only the thin line under the header and the heading divider (kept from the previous block) */
-
+/* Blush: supplementary soft background for the mission/goals (commitment) section only */
+#commitment.section-alt { background: var(--blush); }
+/* Emerald: small accents only */
+.eyebrow { color: var(--emerald-accent); }
+.hero .eyebrow { color: var(--teal); }
+.page-hero .eyebrow { color: var(--orange); }
+.goals li::before { background: var(--emerald-accent); }
+.step-num { background: var(--emerald-accent); }
+/* Gold: hairline heading divider on light sections */
+.section-head h2::after { content: ""; display: block; width: 2.75rem; height: 2px; margin-top: 0.75rem; background: var(--gold-hairline); }
