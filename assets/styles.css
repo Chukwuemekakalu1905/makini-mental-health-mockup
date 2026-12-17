@@ -1098,3 +1098,11 @@ html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 .step-num { background: var(--emerald-accent); }
 /* Gold: hairline heading divider on light sections */
 .section-head h2::after { content: ""; display: block; width: 2.75rem; height: 2px; margin-top: 0.75rem; background: var(--gold-hairline); }
+
+/* Keep the orange consultation button on one line with the full menu (Dec 16 2026) */
+@media (min-width: 1180px) {
+  .site-nav .btn-call { white-space: nowrap; }
+  .site-nav { gap: 0.15rem 0.45rem; }
+  .lang-switch { padding-left: 0.45rem; font-size: 0.8rem; }
+  .site-nav > a:not(.btn-call) { font-size: 0.85rem; }
+}
