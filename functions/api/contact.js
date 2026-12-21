@@ -59,7 +59,7 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         sender: { email: "noreply@caretrace-health.com", name: "Inner Oasis Website" },
-        to: [{ email: "referral@makinimentalhealth.com" }],
+        to: [{ email: "referral.makini@gmail.com" }],
         replyTo: { email: email },
         subject: "New message from the Inner Oasis website",
         textContent: textContent,
