@@ -35,12 +35,7 @@ export async function onRequestPost(context) {
     return redirect(ERROR_URL);
   }
 
-  const apiKey = context.env.BREVO_API_KEY;
-  if (!apiKey) {
-    return redirect(ERROR_URL);
-  }
-
-  const textContent = [
+  const text = [
     `Name: ${name}`,
     `Phone: ${phone}`,
     `Email: ${email}`,
@@ -48,28 +43,40 @@ export async function onRequestPost(context) {
     `Message: ${message}`,
   ].join("\n");
 
-  let brevoResponse;
+  // The mailer Worker (service binding MAILER) sends through Cloudflare
+  // Email Sending, from the ClearThread sending domain. The destination
+  // and sender are pinned in the Worker; no credentials are involved in
+  // this path.
+  let mailerResponse;
   try {
-    brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+    mailerResponse = await context.env.MAILER.fetch("https://mailer/send", {
       method: "POST",
-      headers: {
-        "api-key": apiKey,
-        "content-type": "application/json",
-        accept: "application/json",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
-        sender: { email: "noreply@caretrace-health.com", name: "Inner Oasis Website" },
-        to: [{ email: "referral.makini@gmail.com" }],
-        replyTo: { email: email },
+        to: "referral.makini@gmail.com",
+        from: "noreply@getclearthread.com",
+        fromName: "Inner Oasis Website",
+        replyTo: email,
         subject: "New message from the Inner Oasis website",
-        textContent: textContent,
+        text: text,
       }),
     });
   } catch {
     return redirect(ERROR_URL);
   }
 
-  if (!brevoResponse.ok) {
+  if (!mailerResponse.ok) {
+    return redirect(ERROR_URL);
+  }
+
+  let mailerResult;
+  try {
+    mailerResult = await mailerResponse.json();
+  } catch {
+    return redirect(ERROR_URL);
+  }
+
+  if (!mailerResult || mailerResult.ok !== true) {
     return redirect(ERROR_URL);
   }
 
